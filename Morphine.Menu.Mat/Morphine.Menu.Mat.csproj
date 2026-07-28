@@ -1,0 +1,45 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>Morphine-Menu-Mat</AssemblyName>
+    <AssemblyVersion>0.0.0.0</AssemblyVersion>
+    <FileVersion>0.0.0.0</FileVersion>
+    <TargetFramework>net472</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <GorillaTagDir Condition="'$(GorillaTagDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Gorilla Tag</GorillaTagDir>
+    <GameManagedDir Condition="'$(GameManagedDir)' == ''">$(GorillaTagDir)\Gorilla Tag_Data\Managed</GameManagedDir>
+    <PublicizedReferenceDir>$(BaseIntermediateOutputPath)PublicizedReferences</PublicizedReferenceDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(GameManagedDir)\UnityEngine.CoreModule.dll</HintPath>
+    </Reference>
+    <Reference Include="Assembly-CSharp">
+      <HintPath>$(PublicizedReferenceDir)\Assembly-CSharp.dll</HintPath>
+    </Reference>
+    <Reference Include="PhotonRealtime">
+      <HintPath>$(GameManagedDir)\PhotonRealtime.dll</HintPath>
+    </Reference>
+    <Reference Include="PhotonUnityNetworking">
+      <HintPath>$(PublicizedReferenceDir)\PhotonUnityNetworking.dll</HintPath>
+    </Reference>
+    <Reference Include="Fusion.Runtime">
+      <HintPath>$(GameManagedDir)\Fusion.Runtime.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
+  <Target
+    Name="PublicizeGameReferences"
+    BeforeTargets="ResolveAssemblyReferences"
+    Condition="'$(DesignTimeBuild)' != 'true'"
+    Inputs="$(GameManagedDir)\Assembly-CSharp.dll;$(GameManagedDir)\PhotonUnityNetworking.dll"
+    Outputs="$(PublicizedReferenceDir)\Assembly-CSharp.dll;$(PublicizedReferenceDir)\PhotonUnityNetworking.dll">
+    <MakeDir Directories="$(PublicizedReferenceDir)" />
+    <Exec Command="dotnet run --project &quot;$(MSBuildThisFileDirectory)..\..\tools\ReferencePublicizer\ReferencePublicizer.csproj&quot; -c Release -- &quot;$(PublicizedReferenceDir)&quot; &quot;$(GameManagedDir)\Assembly-CSharp.dll&quot; &quot;$(GameManagedDir)\PhotonUnityNetworking.dll&quot;" />
+  </Target>
+
+  <Target Name="CleanPublicizedGameReferences" AfterTargets="Clean">
+    <RemoveDir Directories="$(PublicizedReferenceDir)" />
+  </Target>
+</Project>
