@@ -7,7 +7,7 @@
 - Soundboard System
 (allegedly)
 
-<img width="74.5" height="74" alt="image" src="https://github.com/user-attachments/assets/ac5f7147-c061-411b-87b9-1852e51dbb4a" />
+<img width="223.5" height="222" alt="image" src="https://github.com/user-attachments/assets/ac5f7147-c061-411b-87b9-1852e51dbb4a" />
 
 ## Build
 
